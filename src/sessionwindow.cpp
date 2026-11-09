@@ -268,6 +268,10 @@ void SessionTab::measureLatency()
     auto *socket = new QTcpSocket(this);
     auto *clock = new QElapsedTimer;
     clock->start();
+    // Looking the name up isn't the round trip.
+    connect(socket, &QTcpSocket::hostFound, this, [clock] {
+        clock->restart();
+    });
     connect(socket, &QTcpSocket::connected, this, [this, socket, clock] {
         m_latency = QStringLiteral("%1 ms").arg(std::max<qint64>(1, clock->elapsed()));
         delete clock;
