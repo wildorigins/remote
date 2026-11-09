@@ -99,7 +99,9 @@ int main(int argc, char *argv[])
         for (QByteArray &a : args) {
             a.fill('\0');
         }
-        return app.exec();
+        const int status = app.exec();
+        Desktops::instance()->closeAll();
+        return status;
     }
 
     QCommandLineParser parser;
@@ -136,6 +138,7 @@ int main(int argc, char *argv[])
         QMetaObject::invokeMethod(App::instance(), [arg] { App::instance()->openArgument(arg); }, Qt::QueuedConnection);
     }
     const int status = app.exec();
+    Desktops::instance()->closeAll();
     // The terminal window's QML goes before the engines and the
     // application it depends on.
     delete SessionWindow::instance(false);

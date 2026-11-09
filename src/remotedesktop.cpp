@@ -502,9 +502,10 @@ bool Desktops::resizeTo(RemoteDesktop *desktop, const QSize &physical, double sc
 
 void Desktops::closeAll()
 {
-    for (const QPointer<RemoteDesktop> &d : std::as_const(m_open)) {
-        if (d) {
-            d->disconnectNow();
-        }
+    // Each one's connection thread is joined as it goes, before anything it
+    // uses is torn down with the process.
+    const auto open = std::exchange(m_open, {});
+    for (const QPointer<RemoteDesktop> &d : open) {
+        delete d.data();
     }
 }
