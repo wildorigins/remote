@@ -358,6 +358,23 @@ void Hosts::forgetUnused(const QString &key)
     Secrets::instance()->remove(key);
 }
 
+QVariantMap Hosts::addressParts(const QString &address) const
+{
+    const auto [h, p] = splitAddress(address);
+    return {{QStringLiteral("host"), h}, {QStringLiteral("port"), p}};
+}
+
+QString Hosts::joinAddress(const QString &host, int port, const QString &kind) const
+{
+    const QString h = host.trimmed();
+    const int standard = kind == QLatin1String("desktop") ? 3389 : 22;
+    if (port <= 0 || port > 65535 || port == standard) {
+        return h;
+    }
+    // An IPv6 address takes brackets before a port.
+    return QString::fromLatin1(h.contains(QLatin1Char(':')) ? "[%1]:%2" : "%1:%2").arg(h).arg(port);
+}
+
 QString Hosts::hostName(const QVariantMap &h) const
 {
     return splitAddress(h.value(QStringLiteral("address")).toString()).first;

@@ -45,8 +45,10 @@ Panel {
         const h = host;
         const d = h.desktop || {};
         const s = h.ssh || {};
-        address.text = h.address || "";
-        name.text = h.name && h.name !== h.address ? h.name : "";
+        const where = Hosts.addressParts(h.address || "");
+        address.text = where.host;
+        port.text = where.port > 0 ? String(where.port) : "";
+        name.text = h.name && h.name !== h.address && h.name !== where.host ? h.name : "";
         group.currentIndex = Math.max(0, groupModel.findIndex(o => o.value === (h.group || "")));
         user.text = h.user || "";
         note.text = h.note || "";
@@ -79,8 +81,10 @@ Panel {
     function collect() {
         const out = Object.assign({}, host);
         out.kind = kind;
-        out.address = address.text.trim();
-        out.name = name.text.trim() || out.address.split(":")[0];
+        // A port typed into the address still counts; the Port field wins.
+        const where = Hosts.addressParts(address.text.trim());
+        out.address = Hosts.joinAddress(where.host, port.text.length > 0 ? parseInt(port.text) : where.port, kind);
+        out.name = name.text.trim() || where.host;
         out.group = group.currentValue || "";
         out.user = user.text.trim();
         out.note = note.text.trim();
@@ -198,26 +202,57 @@ Panel {
                 spacing: 8
 
                 Heading { text: dialog.kind === "desktop" ? qsTr("Computer") : qsTr("Server") }
-                FieldLabel { text: qsTr("Address") }
-                UI.TextField {
-                    id: address
+                RowLayout {
                     Layout.fillWidth: true
-                    size: "large"
-                    leftPadding: 40
-                    placeholderText: dialog.kind === "desktop" ? "studio-02.office.lan" : "web-01.hosting.lan"
-                    UI.Icon {
-                        x: 14
-                        anchors.verticalCenter: parent.verticalCenter
-                        name: dialog.kind === "desktop" ? "monitor" : "terminal"
-                        size: 15
-                        color: UI.Style.iconMuted
+                    spacing: 12
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 8
+                        FieldLabel { text: qsTr("Address") }
+                        UI.TextField {
+                            id: address
+                            Layout.fillWidth: true
+                            size: "large"
+                            leftPadding: 40
+                            placeholderText: dialog.kind === "desktop" ? "studio-02.office.lan" : "web-01.hosting.lan"
+                            // "host:2222" typed or pasted: the port goes to its own field.
+                            onEditingFinished: {
+                                const where = Hosts.addressParts(text.trim());
+                                if (where.port > 0) {
+                                    text = where.host;
+                                    port.text = String(where.port);
+                                }
+                            }
+                            UI.Icon {
+                                x: 14
+                                anchors.verticalCenter: parent.verticalCenter
+                                name: dialog.kind === "desktop" ? "monitor" : "terminal"
+                                size: 15
+                                color: UI.Style.iconMuted
+                            }
+                        }
+                    }
+                    ColumnLayout {
+                        Layout.preferredWidth: 110
+                        spacing: 8
+                        FieldLabel { text: qsTr("Port") }
+                        UI.TextField {
+                            id: port
+                            Layout.fillWidth: true
+                            size: "large"
+                            placeholderText: dialog.kind === "desktop" ? "3389" : "22"
+                            inputMethodHints: Qt.ImhDigitsOnly
+                            validator: IntValidator { bottom: 1; top: 65535 }
+                        }
                     }
                 }
                 UI.Label {
-                    text: dialog.kind === "desktop" ? qsTr("A name or IP address. Add :port if it isn't 3389")
-                        : qsTr("A name or IP address. Add :port if it isn't 22")
+                    Layout.fillWidth: true
+                    text: dialog.kind === "desktop" ? qsTr("A name or IP address. Leave the port empty for 3389, the usual one.")
+                        : qsTr("A name or IP address. Leave the port empty for 22, the usual one.")
                     size: 12
                     color: UI.Style.inkSubtle
+                    wrapMode: Text.Wrap
                 }
                 RowLayout {
                     Layout.fillWidth: true
@@ -593,14 +628,14 @@ Panel {
             UI.Button {
                 size: "large"
                 text: qsTr("Save")
-                enabled: address.text.trim().length > 0
+                enabled: address.text.trim().length > 0 && (port.text.length === 0 || port.acceptableInput)
                 onClicked: dialog.save(false)
             }
             UI.Button {
                 size: "large"
                 kind: "primary"
                 text: qsTr("Save and connect")
-                enabled: address.text.trim().length > 0
+                enabled: address.text.trim().length > 0 && (port.text.length === 0 || port.acceptableInput)
                 onClicked: dialog.save(true)
             }
         }

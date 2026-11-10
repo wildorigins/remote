@@ -64,15 +64,15 @@ UI.AppWindow {
     // or a new one saved as typed.
     function quickConnect(address) {
         for (const h of Hosts.hosts) {
-            if (h.kind === address.kind && h.address === address.address && (h.user === address.user || !address.user)) {
+            if (h.kind === address.kind && Hosts.hostName(h) === Hosts.hostName(address) && Hosts.port(h) === Hosts.port(address) && (h.user === address.user || !address.user)) {
                 connectHost(h.id);
                 return;
             }
         }
         const id = Hosts.save({
             kind: address.kind,
-            name: address.address.split(":")[0],
-            address: address.address,
+            name: Hosts.hostName(address),
+            address: Hosts.joinAddress(Hosts.hostName(address), Hosts.port(address), address.kind),
             user: address.user,
             group: ""
         });
