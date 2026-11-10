@@ -66,6 +66,15 @@ Panel {
         forwards = (s.forwards || []).slice();
         colour = s.colour || Hosts.colours()[0];
         identity.currentIndex = Math.max(0, identityModel.findIndex(o => o.value === (s.identity || "")));
+        passwordSaved = false;
+        if (editing && h.kind === "terminal") {
+            const key = Hosts.passwordKey(h);
+            Secrets.exists(key, found => {
+                if (dialog.host.id === h.id) {
+                    dialog.passwordSaved = found;
+                }
+            });
+        }
     }
     function collect() {
         const out = Object.assign({}, host);
@@ -114,6 +123,8 @@ Panel {
     property string folderPath
     property bool advanced: false
     property string colour: "#5fd39a"
+    // An SSH password saved for this host's account, as it was opened.
+    property bool passwordSaved: false
 
     readonly property var groupModel: [{ value: "", text: qsTr("No group") }].concat(Hosts.groups.map(g => ({ value: g, text: g })))
     readonly property var resolutionModel: [
@@ -281,11 +292,32 @@ Panel {
                     UI.Label {
                         Layout.fillWidth: true
                         text: identity.currentIndex === 0
-                            ? qsTr("ssh tries your keys and the key agent, then asks for a password in the terminal.")
+                            ? qsTr("ssh tries your keys and the key agent, then asks for a password.")
                             : qsTr("Only this key is offered to the server.")
                         size: 12
                         color: UI.Style.inkSubtle
                         wrapMode: Text.Wrap
+                    }
+                    RowLayout {
+                        visible: dialog.passwordSaved
+                        Layout.fillWidth: true
+                        Layout.topMargin: 4
+                        spacing: 12
+                        UI.Label {
+                            Layout.fillWidth: true
+                            text: qsTr("A password for %1 is saved in your keyring.").arg(dialog.host.user ? dialog.host.user + "@" + Hosts.hostName(dialog.host) : Hosts.hostName(dialog.host))
+                            size: 12
+                            color: UI.Style.inkSubtle
+                            wrapMode: Text.Wrap
+                        }
+                        UI.Button {
+                            size: "small"
+                            text: qsTr("Forget saved password")
+                            onClicked: {
+                                Secrets.remove(Hosts.passwordKey(dialog.host));
+                                dialog.passwordSaved = false;
+                            }
+                        }
                     }
                 }
 

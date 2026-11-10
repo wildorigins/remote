@@ -119,7 +119,11 @@ UI.AppWindow {
     }
     Connections {
         target: AskPass
-        function onPassphraseNeeded(id, title, prompt, kind) {
+        function onPassphraseNeeded(id, title, prompt, kind, context) {
+            // The terminal window asks its own.
+            if (context === "terminal") {
+                return;
+            }
             window.raise();
             passphraseDialog.ask(id, title, prompt, kind);
         }
@@ -418,7 +422,7 @@ UI.AppWindow {
             title = qsTr("Delete %1?").arg(h.name);
             text = h.kind === "desktop"
                 ? qsTr("It goes from your hosts, with its saved password and its last screen. The PC itself isn't changed.")
-                : qsTr("It goes from your hosts. Its entry in known hosts stays, so Remote still knows it if you add it again.");
+                : qsTr("It goes from your hosts, with any password saved for it. Its entry in known hosts stays, so Remote still knows it if you add it again.");
             open();
         }
         buttons: [
