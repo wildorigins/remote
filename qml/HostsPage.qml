@@ -86,7 +86,7 @@ Item {
         const then = new Date(d.getFullYear(), d.getMonth(), d.getDate());
         const days = Math.round((day - then) / 86400000);
         if (days === 0) {
-            return qsTr("Last used Today, %1").arg(Qt.formatTime(d, "HH:mm"));
+            return qsTr("Last used Today, %1").arg(d.toLocaleTimeString(Qt.locale(), Locale.ShortFormat));
         }
         if (days === 1) {
             return qsTr("Last used Yesterday");
@@ -94,7 +94,7 @@ Item {
         if (days < 7) {
             return qsTr("Last used %1").arg(Qt.locale("en_GB").dayName(d.getDay(), Locale.ShortFormat));
         }
-        return qsTr("Last used %1").arg(Qt.formatDate(d, "dd/MM/yyyy"));
+        return qsTr("Last used %1").arg(d.toLocaleDateString(Qt.locale(), Locale.ShortFormat));
     }
     function addressText(h) {
         return h.user ? qsTr("%1 on %2").arg(h.user).arg(h.address) : h.address;

@@ -5,6 +5,7 @@
 #include "paths.h"
 #include "secrets.h"
 
+#include <QLocale>
 #include <QClipboard>
 #include <QDateTime>
 #include <QDir>
@@ -279,7 +280,7 @@ void Keychain::refresh()
             if (!made.isValid()) {
                 made = QFileInfo(path).birthTime().isValid() ? QFileInfo(path).birthTime() : QFileInfo(path).lastModified();
             }
-            k.insert(QStringLiteral("made"), made.date().toString(QStringLiteral("dd/MM/yyyy")));
+            k.insert(QStringLiteral("made"), QLocale::system().toString(made.date(), QLocale::ShortFormat));
             k.insert(QStringLiteral("legacy"), type == QLatin1String("RSA") || type == QLatin1String("DSA"));
             // Only the hosts set to use this key; a host left to ssh's own
             // choice may be offered any key in the folder.

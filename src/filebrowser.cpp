@@ -20,9 +20,9 @@ QString sizeText(qint64 bytes)
         return QStringLiteral("%1 KB").arg(std::max<qint64>(1, (bytes + 1023) / 1024));
     }
     if (bytes < 1024LL * 1024 * 1024) {
-        return QStringLiteral("%1 MB").arg(QString::number(bytes / (1024.0 * 1024.0), 'f', bytes < 10LL * 1024 * 1024 ? 1 : 0));
+        return QStringLiteral("%1 MB").arg(QLocale::system().toString(bytes / (1024.0 * 1024.0), 'f', bytes < 10LL * 1024 * 1024 ? 1 : 0));
     }
-    return QStringLiteral("%1 GB").arg(QString::number(bytes / (1024.0 * 1024.0 * 1024.0), 'f', 1));
+    return QStringLiteral("%1 GB").arg(QLocale::system().toString(bytes / (1024.0 * 1024.0 * 1024.0), 'f', 1));
 }
 
 QString whenText(qint64 secs)
@@ -33,12 +33,12 @@ QString whenText(qint64 secs)
     const QDateTime t = QDateTime::fromSecsSinceEpoch(secs);
     const QDate today = QDate::currentDate();
     if (t.date() == today) {
-        return QStringLiteral("Today, ") + t.toString(QStringLiteral("HH:mm"));
+        return QStringLiteral("Today, ") + QLocale::system().toString(t.time(), QLocale::ShortFormat);
     }
     if (t.date() == today.addDays(-1)) {
         return QStringLiteral("Yesterday");
     }
-    return t.toString(QStringLiteral("dd/MM/yyyy"));
+    return QLocale::system().toString(t.date(), QLocale::ShortFormat);
 }
 
 QString secondsText(qint64 s)

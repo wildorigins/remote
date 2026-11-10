@@ -16,7 +16,7 @@
 // Each key is a map: path, file, label, type ("ED25519", "ED25519-SK",
 // "RSA"), bits, fingerprint, publicKey, encrypted (has a passphrase),
 // securityKey (a hardware key that must be touched), inAgent,
-// passphraseSaved, made (dd/MM/yyyy), usedBy (host names), legacy.
+// passphraseSaved, made (short date in the regional format), usedBy (host names), legacy.
 class Keychain : public QObject
 {
     Q_OBJECT
