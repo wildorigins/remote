@@ -186,13 +186,13 @@ int main(int argc, char *argv[])
         QQmlEngine::setObjectOwnership(object, QQmlEngine::CppOwnership);
         object->setParent(&engine);
         auto *window = qobject_cast<QQuickWindow *>(object);
-        if (window && window->isVisible()) {
-            // The splash goes once the home window has drawn, so nothing
-            // blank shows in between.
-            QObject::connect(window, &QQuickWindow::frameSwapped, splash, finishSplash, Qt::SingleShotConnection);
-        } else {
-            finishSplash();
+        if (splash && window && window->isVisible()) {
+            // The home window comes up as the splash goes, not behind it.
+            window->setVisible(false);
+            QObject::connect(splash, SIGNAL(finished()), window, SLOT(show()));
+            QObject::connect(splash, SIGNAL(finished()), window, SLOT(requestActivate()));
         }
+        finishSplash();
         ready();
     });
     QObject::connect(&home, &QQmlComponent::statusChanged, &app, [&](QQmlComponent::Status status) {
