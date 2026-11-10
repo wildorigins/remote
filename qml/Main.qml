@@ -141,9 +141,11 @@ UI.AppWindow {
         onActivated: hostDialog.create(window.page === "keychain" ? "terminal" : "")
     }
 
+    // No inset: the title bar, and the window buttons in it, reach the
+    // window's top and right edges as in Files and Settings, so a pointer
+    // flung into the corner of a maximised window lands on Close.
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: window.maximised ? 0 : 1
         spacing: 0
 
         // The title bar: 56px, as the boards draw it.
@@ -229,7 +231,8 @@ UI.AppWindow {
             UI.WindowButtons {
                 id: windowButtons
                 anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
+                anchors.top: parent.top
+                buttonHeight: parent.height
                 frame: window.frame
             }
 
