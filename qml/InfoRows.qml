@@ -79,7 +79,7 @@ Rectangle {
                         selectByMouse: true
                         wrapMode: TextEdit.WrapAnywhere
                         color: UI.Style.ink
-                        selectionColor: UI.Style.accentSelected
+                        selectionColor: UI.Style.textSelection
                         font.family: "JetBrains Mono"
                         font.pixelSize: UI.Style.px(12)
                     }
