@@ -159,7 +159,7 @@ Item {
         anchors.margins: 14
         anchors.rightMargin: 15
         height: footText.implicitHeight + 28
-        radius: 10
+        radius: 12
         color: UI.Style.surfaceRest
         border.width: 1
         border.color: UI.Style.borderSubtle
@@ -170,7 +170,7 @@ Item {
             width: 18
             height: 18
             path: RemoteIcons.noSync
-            color: UI.Style.accent
+            color: UI.Style.iconInk
             strokeWidth: 1.8
         }
         Column {
@@ -209,7 +209,7 @@ Item {
 
         height: 36
         radius: UI.Style.radiusSm
-        color: current ? UI.Style.accentSoft : mouse.containsMouse ? UI.Style.surfaceHover : "transparent"
+        color: current ? UI.Style.surfaceSelected : mouse.containsMouse ? UI.Style.surfaceHover : "transparent"
         Accessible.role: Accessible.Button
         Accessible.name: text
 
@@ -220,7 +220,7 @@ Item {
             name: row.iconName
             size: 17
             strokeWidth: 1.8
-            color: row.current ? UI.Style.accent : UI.Style.iconMuted
+            color: row.current ? UI.Style.iconInk : UI.Style.iconMuted
         }
         UI.Glyph {
             visible: row.glyph.length > 0
@@ -230,7 +230,7 @@ Item {
             height: 17
             path: row.glyph
             strokeWidth: 1.8
-            color: row.current ? UI.Style.accent : UI.Style.iconMuted
+            color: row.current ? UI.Style.iconInk : UI.Style.iconMuted
         }
         UI.Label {
             x: 38

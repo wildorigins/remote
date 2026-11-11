@@ -543,7 +543,7 @@ Panel {
                                 width: 16
                                 height: 16
                                 path: RemoteIcons.forward
-                                color: UI.Style.accent
+                                color: UI.Style.iconInk
                             }
                             UI.Label {
                                 x: 38

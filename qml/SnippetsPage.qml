@@ -59,9 +59,9 @@ Item {
                 width: ListView.view.width
                 height: 66
                 radius: 12
-                color: rowMouse.containsMouse ? UI.Style.tone(0.07) : UI.Style.tone(0.045)
+                color: rowMouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceRaised
                 border.width: 1
-                border.color: UI.Style.tone(0.07)
+                border.color: UI.Style.borderSubtle
                 Column {
                     x: 18
                     anchors.verticalCenter: parent.verticalCenter

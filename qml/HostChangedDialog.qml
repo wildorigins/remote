@@ -52,13 +52,13 @@ Panel {
             Layout.preferredWidth: 56
             Layout.preferredHeight: 56
             radius: 14
-            color: Qt.rgba(255 / 255, 154 / 255, 138 / 255, 0.16)
+            color: Qt.alpha(UI.Style.danger, 0.16)
             UI.Icon {
                 anchors.centerIn: parent
                 name: "shield-alert"
                 size: 26
                 strokeWidth: 1.8
-                color: "#ff9a8a"
+                color: UI.Style.danger
             }
         }
         UI.Label {
@@ -123,7 +123,7 @@ Panel {
                     size: 13
                     font.family: "JetBrains Mono"
                     font.weight: UI.Style.weightSemiBold
-                    color: "#ff9a8a"
+                    color: UI.Style.danger
                     UI.Tooltip { text: dialog.result.fingerprint || ""; visible: nowMouse.containsMouse }
                     MouseArea { id: nowMouse; anchors.fill: parent; hoverEnabled: true }
                 }
@@ -131,7 +131,7 @@ Panel {
                     Layout.preferredHeight: 40
                     text: qsTr("Different")
                     size: 13
-                    color: "#ff9a8a"
+                    color: UI.Style.danger
                 }
             }
         }
@@ -150,7 +150,7 @@ Panel {
             size: 14
             font.weight: UI.Style.weightSemiBold
             font.underline: trustMouse.containsMouse || trustLink.activeFocus
-            color: "#ff9a8a"
+            color: UI.Style.danger
             activeFocusOnTab: true
             Accessible.role: Accessible.Button
             Accessible.name: text

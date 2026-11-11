@@ -71,7 +71,7 @@ Panel {
             Layout.fillWidth: true
             Layout.preferredHeight: 56
             radius: 10
-            color: dialog.retry ? Qt.rgba(255 / 255, 154 / 255, 138 / 255, 0.10) : UI.Style.tone(0.05)
+            color: dialog.retry ? Qt.alpha(UI.Style.danger, 0.10) : UI.Style.tone(0.05)
             RowLayout {
                 anchors.fill: parent
                 anchors.leftMargin: 14
@@ -86,7 +86,7 @@ Panel {
                     visible: dialog.retry
                     name: "warning"
                     size: 18
-                    color: "#ff9a8a"
+                    color: UI.Style.danger
                 }
                 ColumnLayout {
                     Layout.fillWidth: true

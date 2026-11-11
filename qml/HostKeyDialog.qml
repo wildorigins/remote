@@ -61,13 +61,13 @@ Panel {
             Layout.preferredWidth: 56
             Layout.preferredHeight: 56
             radius: 14
-            color: UI.Style.tone(0.08)
+            color: UI.Style.warningSoft
             UI.Icon {
                 anchors.centerIn: parent
                 name: "shield"
                 size: 26
                 strokeWidth: 1.8
-                color: "#ffc46a"
+                color: UI.Style.warning
             }
         }
         UI.Label {
