@@ -77,7 +77,7 @@ Item {
                 text: qsTr("Groups")
                 size: 12
                 color: UI.Style.inkSubtle
-                font.weight: Font.Medium
+                font.weight: UI.Style.weightMedium
                 leftPadding: 10
                 topPadding: 14
                 bottomPadding: 6
@@ -109,7 +109,7 @@ Item {
                 text: qsTr("Tools")
                 size: 12
                 color: UI.Style.inkSubtle
-                font.weight: Font.Medium
+                font.weight: UI.Style.weightMedium
                 leftPadding: 10
                 topPadding: 14
                 bottomPadding: 6
@@ -183,7 +183,7 @@ Item {
                 width: parent.width
                 text: qsTr("No cloud sync")
                 size: 13
-                font.weight: Font.DemiBold
+                font.weight: UI.Style.weightSemiBold
             }
             UI.Label {
                 width: parent.width
@@ -238,7 +238,7 @@ Item {
             width: parent.width - 80
             text: row.text
             size: 14
-            font.weight: row.current ? Font.DemiBold : Font.Medium
+            font.weight: row.current ? UI.Style.weightSemiBold : UI.Style.weightMedium
             color: row.muted ? UI.Style.inkMuted : UI.Style.ink
         }
         UI.Label {

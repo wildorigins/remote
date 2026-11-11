@@ -31,7 +31,7 @@ Item {
                 Layout.fillWidth: true
                 text: qsTr("Snippets")
                 size: 16
-                font.weight: Font.Bold
+                font.weight: UI.Style.weightBold
             }
             UI.IconButton {
                 width: 28
@@ -85,7 +85,7 @@ Item {
                         width: parent.width
                         text: card.modelData.title
                         size: 14
-                        font.weight: Font.DemiBold
+                        font.weight: UI.Style.weightSemiBold
                     }
                     UI.Label {
                         width: parent.width
@@ -162,7 +162,7 @@ Item {
                 UI.Label {
                     text: qsTr("Run in all open tabs")
                     size: 13
-                    font.weight: Font.DemiBold
+                    font.weight: UI.Style.weightSemiBold
                 }
                 UI.Label {
                     width: parent.width

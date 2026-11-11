@@ -127,7 +127,7 @@ UI.AppWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 text: window.desktop ? window.desktop.name : ""
                 size: 14
-                font.weight: Font.DemiBold
+                font.weight: UI.Style.weightSemiBold
             }
             UI.Label {
                 anchors.verticalCenter: parent.verticalCenter
@@ -227,7 +227,7 @@ UI.AppWindow {
                     horizontalAlignment: Text.AlignHCenter
                     text: window.lost ? qsTr("Connection lost") : window.desktop ? window.desktop.endTitle : ""
                     size: 18
-                    font.weight: Font.Bold
+                    font.weight: UI.Style.weightBold
                     color: "#eef1f8"
                 }
                 UI.Label {
@@ -301,7 +301,7 @@ UI.AppWindow {
                 Layout.leftMargin: 6
                 text: window.desktop ? window.desktop.name : ""
                 size: 14
-                font.weight: Font.DemiBold
+                font.weight: UI.Style.weightSemiBold
                 color: "#eef1f8"
             }
             Latency { Layout.leftMargin: 8; Layout.rightMargin: 8 }
@@ -529,7 +529,7 @@ UI.AppWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 text: tool.text
                 size: 14
-                font.weight: Font.DemiBold
+                font.weight: UI.Style.weightSemiBold
                 color: tool.on ? "#8fb4ff" : tool.colour
             }
         }
@@ -631,7 +631,7 @@ UI.AppWindow {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width - 80
             spacing: 3
-            UI.Label { width: parent.width; text: toggleRow.text; size: 14; font.weight: Font.DemiBold; color: "#eef1f8" }
+            UI.Label { width: parent.width; text: toggleRow.text; size: 14; font.weight: UI.Style.weightSemiBold; color: "#eef1f8" }
             UI.Label {
                 visible: toggleRow.detail.length > 0
                 width: parent.width

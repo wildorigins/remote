@@ -157,7 +157,7 @@ Item {
                     width: Math.min(implicitWidth, 130)
                     text: tabItem.modelData.title
                     size: 14
-                    font.weight: tabItem.current ? Font.DemiBold : Font.Medium
+                    font.weight: tabItem.current ? UI.Style.weightSemiBold : UI.Style.weightMedium
                     color: tabItem.current ? UI.Style.ink : UI.Style.inkMuted
                 }
                 MouseArea {
@@ -437,7 +437,7 @@ Item {
         UI.Label {
             text: root.tab ? root.tab.userHost : ""
             size: 13
-            font.weight: Font.DemiBold
+            font.weight: UI.Style.weightSemiBold
         }
         Row {
             spacing: 7

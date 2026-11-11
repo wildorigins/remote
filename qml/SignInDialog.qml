@@ -53,7 +53,7 @@ Panel {
                 UI.Label {
                     text: dialog.desktop ? qsTr("Sign in to %1").arg(dialog.desktop.name) : ""
                     size: 20
-                    font.weight: Font.Bold
+                    font.weight: UI.Style.weightBold
                 }
                 UI.Label {
                     text: dialog.desktop ? dialog.desktop.address : ""
@@ -91,7 +91,7 @@ Panel {
                         Layout.fillWidth: true
                         text: dialog.error.length > 0 ? qsTr("Windows didn't accept that") : dialog.desktop ? qsTr("Connected to %1").arg(dialog.desktop.name) : ""
                         size: 13
-                        font.weight: Font.DemiBold
+                        font.weight: UI.Style.weightSemiBold
                     }
                     UI.Label {
                         Layout.fillWidth: true
@@ -107,7 +107,7 @@ Panel {
         UI.Label {
             text: qsTr("Username")
             size: 13
-            font.weight: Font.DemiBold
+            font.weight: UI.Style.weightSemiBold
         }
         UI.TextField {
             id: userField
@@ -126,7 +126,7 @@ Panel {
         UI.Label {
             text: qsTr("Password")
             size: 13
-            font.weight: Font.DemiBold
+            font.weight: UI.Style.weightSemiBold
         }
         UI.TextField {
             id: password

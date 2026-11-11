@@ -26,7 +26,7 @@ Item {
                 UI.Label {
                     text: qsTr("Snippets")
                     size: 26
-                    font.weight: Font.Bold
+                    font.weight: UI.Style.weightBold
                 }
             }
             UI.Button {
@@ -72,7 +72,7 @@ Item {
                         UI.Label {
                             text: row.modelData.title
                             size: 15
-                            font.weight: Font.DemiBold
+                            font.weight: UI.Style.weightSemiBold
                         }
                         UI.Label {
                             visible: (row.modelData.note || "").length > 0
@@ -114,7 +114,7 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: qsTr("No snippets yet")
                     size: 18
-                    font.weight: Font.DemiBold
+                    font.weight: UI.Style.weightSemiBold
                 }
             }
         }

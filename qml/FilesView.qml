@@ -121,7 +121,7 @@ Item {
                     UI.Label {
                         text: view.files ? view.files.transferTitle : ""
                         size: 14
-                        font.weight: Font.Bold
+                        font.weight: UI.Style.weightBold
                     }
                     Row {
                         anchors.right: parent.right
@@ -392,7 +392,7 @@ Item {
                     UI.Label {
                         text: pane.title
                         size: 14
-                        font.weight: Font.Bold
+                        font.weight: UI.Style.weightBold
                     }
                     UI.Label {
                         text: pane.path

@@ -78,7 +78,7 @@ Item {
                     Layout.fillWidth: true
                     text: qsTr("Keychain")
                     size: 26
-                    font.weight: Font.Bold
+                    font.weight: UI.Style.weightBold
                 }
                 UI.Button {
                     size: "small"
@@ -150,7 +150,7 @@ Item {
                             UI.Label {
                                 text: keyCard.modelData.label
                                 size: 15
-                                font.weight: Font.DemiBold
+                                font.weight: UI.Style.weightSemiBold
                             }
                             Rectangle {
                                 anchors.verticalCenter: parent.verticalCenter
@@ -163,7 +163,7 @@ Item {
                                     anchors.centerIn: parent
                                     text: keyCard.modelData.type + (keyCard.modelData.bits ? " " + keyCard.modelData.bits : "")
                                     size: 11
-                                    font.weight: Font.DemiBold
+                                    font.weight: UI.Style.weightSemiBold
                                     color: UI.Style.inkMuted
                                 }
                             }
@@ -243,7 +243,7 @@ Item {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: qsTr("No keys yet")
                             size: 18
-                            font.weight: Font.DemiBold
+                            font.weight: UI.Style.weightSemiBold
                         }
                         UI.Label {
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -295,7 +295,7 @@ Item {
                         UI.Label {
                             text: page.selected ? page.selected.label : ""
                             size: 19
-                            font.weight: Font.Bold
+                            font.weight: UI.Style.weightBold
                         }
                         UI.Label {
                             text: page.selected ? qsTr("%1, made %2").arg(page.selected.type).arg(page.selected.made) : ""
@@ -469,7 +469,7 @@ Item {
 
     component Caption: UI.Label {
         size: 12
-        font.weight: Font.Bold
+        font.weight: UI.Style.weightBold
         font.letterSpacing: 0.6
         font.capitalization: Font.AllUppercase
         color: UI.Style.inkMuted

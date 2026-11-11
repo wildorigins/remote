@@ -35,7 +35,7 @@ Item {
             Layout.preferredHeight: 44
             text: qsTr("Port forwarding")
             size: 26
-            font.weight: Font.Bold
+            font.weight: UI.Style.weightBold
         }
         UI.Label {
             Layout.fillWidth: true
@@ -80,7 +80,7 @@ Item {
                         text: qsTr("localhost:%1 to %2:%3").arg(row.modelData.forward.localPort).arg(row.modelData.forward.remoteHost || "localhost").arg(row.modelData.forward.remotePort)
                         size: 14
                         font.family: "JetBrains Mono"
-                        font.weight: Font.DemiBold
+                        font.weight: UI.Style.weightSemiBold
                     }
                     UI.Label {
                         text: qsTr("Through %1").arg(row.modelData.host.name)
@@ -104,7 +104,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 text: qsTr("No forwards yet")
                 size: 18
-                font.weight: Font.DemiBold
+                font.weight: UI.Style.weightSemiBold
             }
         }
     }

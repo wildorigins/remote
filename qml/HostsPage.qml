@@ -135,7 +135,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     text: page.title
                     size: 26
-                    font.weight: Font.Bold
+                    font.weight: UI.Style.weightBold
                 }
                 Row {
                     anchors.right: parent.right
@@ -168,7 +168,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("Recent")
                         size: 18
-                        font.weight: Font.Bold
+                        font.weight: UI.Style.weightBold
                     }
                     UI.Label {
                         anchors.right: parent.right
@@ -207,7 +207,7 @@ Item {
                         UI.Label {
                             text: section.modelData.name
                             size: 18
-                            font.weight: Font.Bold
+                            font.weight: UI.Style.weightBold
                         }
                         UI.Label {
                             anchors.baseline: parent.children[0].baseline
@@ -242,7 +242,7 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Hosts.hosts.length === 0 ? qsTr("Connect to another computer") : qsTr("Nothing here matches")
                     size: 20
-                    font.weight: Font.DemiBold
+                    font.weight: UI.Style.weightSemiBold
                 }
                 UI.Label {
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -293,7 +293,7 @@ Item {
             anchors.centerIn: parent
             text: pill.text
             size: 13
-            font.weight: Font.DemiBold
+            font.weight: UI.Style.weightSemiBold
             color: pill.checked ? UI.Style.textOnAccent : UI.Style.ink
         }
         MouseArea {
@@ -345,7 +345,7 @@ Item {
                 UI.Label {
                     text: card.host.name
                     size: 15
-                    font.weight: Font.DemiBold
+                    font.weight: UI.Style.weightSemiBold
                     width: Math.min(implicitWidth, parent.width - 20)
                 }
                 UI.Icon {
@@ -380,7 +380,7 @@ Item {
                     anchors.centerIn: parent
                     text: card.desktop ? qsTr("Desktop") : qsTr("Terminal")
                     size: 11
-                    font.weight: Font.DemiBold
+                    font.weight: UI.Style.weightSemiBold
                     color: UI.Style.inkMuted
                 }
             }
@@ -459,7 +459,7 @@ Item {
                     UI.Label {
                         text: recentCard.reach === "online" ? qsTr("Online") : qsTr("Offline")
                         size: 12
-                        font.weight: Font.DemiBold
+                        font.weight: UI.Style.weightSemiBold
                         color: "#eef1f8"
                     }
                 }
@@ -475,7 +475,7 @@ Item {
                 UI.Label {
                     text: recentCard.host.name
                     size: 16
-                    font.weight: Font.DemiBold
+                    font.weight: UI.Style.weightSemiBold
                 }
                 UI.Icon {
                     visible: recentCard.host.favourite === true

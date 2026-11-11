@@ -57,7 +57,7 @@ Rectangle {
                     horizontalAlignment: Text.AlignRight
                     text: rowItem.modelData.value
                     size: 14
-                    font.weight: Font.DemiBold
+                    font.weight: UI.Style.weightSemiBold
                     font.family: rowItem.modelData.mono ? "JetBrains Mono" : UI.Style.fontFamily
                     color: rowItem.modelData.colour || UI.Style.ink
                 }

@@ -57,7 +57,7 @@ Panel {
                 UI.Label {
                     text: qsTr("Sign in to %1").arg(dialog.details.name || "")
                     size: 20
-                    font.weight: Font.Bold
+                    font.weight: UI.Style.weightBold
                 }
                 UI.Label {
                     text: dialog.details.address || ""
@@ -95,7 +95,7 @@ Panel {
                         Layout.fillWidth: true
                         text: dialog.retry ? qsTr("%1 didn't accept that").arg(dialog.details.name || "") : qsTr("Connected to %1").arg(dialog.details.name || "")
                         size: 13
-                        font.weight: Font.DemiBold
+                        font.weight: UI.Style.weightSemiBold
                     }
                     UI.Label {
                         Layout.fillWidth: true
@@ -113,7 +113,7 @@ Panel {
         UI.Label {
             text: qsTr("Password")
             size: 13
-            font.weight: Font.DemiBold
+            font.weight: UI.Style.weightSemiBold
         }
         UI.TextField {
             id: password

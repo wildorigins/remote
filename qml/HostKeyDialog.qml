@@ -75,7 +75,7 @@ Panel {
             horizontalAlignment: Text.AlignHCenter
             text: dialog.kind === "ssh" ? qsTr("Is this the right server?") : qsTr("Is this the right computer?")
             size: 20
-            font.weight: Font.Bold
+            font.weight: UI.Style.weightBold
         }
         UI.Label {
             Layout.fillWidth: true
