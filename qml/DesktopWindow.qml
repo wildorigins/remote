@@ -17,6 +17,8 @@ UI.AppWindow {
 
     property var desktop
     property rect sourceRect: Qt.rect(0, 0, 0, 0)
+    // With all monitors, the screen this window fills (its connector name).
+    property string targetScreen
     // With all monitors, the first window carries the toolbar's choices.
     property bool primary: true
     property bool pinned: false
@@ -29,8 +31,11 @@ UI.AppWindow {
 
     title: desktop ? qsTr("%1, Remote").arg(desktop.name) : qsTr("Remote")
     color: full ? "#000000" : "transparent"
-    width: desktop && desktop.desktopSize.width > 0 ? Math.min(desktop.desktopSize.width / Screen.devicePixelRatio, Screen.desktopAvailableWidth - 40) : 1280
-    height: desktop && desktop.desktopSize.height > 0 ? Math.min(desktop.desktopSize.height / Screen.devicePixelRatio + 40, Screen.desktopAvailableHeight - 40) : 800
+    // Full screen, a window is its screen's size. Sized from the remote
+    // desktop it grew, once connected, to the span of every monitor with All
+    // my monitors, and showed its part of the picture shrunk inside it.
+    width: full ? Screen.width : desktop && desktop.desktopSize.width > 0 ? Math.min(desktop.desktopSize.width / Screen.devicePixelRatio, Screen.desktopAvailableWidth - 40) : 1280
+    height: full ? Screen.height : desktop && desktop.desktopSize.height > 0 ? Math.min(desktop.desktopSize.height / Screen.devicePixelRatio + 40, Screen.desktopAvailableHeight - 40) : 800
     minimumWidth: 480
     minimumHeight: 320
     visible: true
@@ -39,6 +44,9 @@ UI.AppWindow {
     Component.onCompleted: {
         if (full) {
             showFullScreen();
+            if (targetScreen.length > 0) {
+                App.fullScreenOn(window, targetScreen);
+            }
             hint.show();
         }
         view.forceActiveFocus();
@@ -51,6 +59,9 @@ UI.AppWindow {
         displaysMenu.close();
         if (full) {
             showFullScreen();
+            if (targetScreen.length > 0) {
+                App.fullScreenOn(window, targetScreen);
+            }
         } else {
             showNormal();
         }
