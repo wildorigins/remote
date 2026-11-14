@@ -565,6 +565,25 @@ Item {
     UI.Menu {
         id: tabMenu
     }
+    // Right click in the terminal: Copy, Paste and Clear, as in Terminal.
+    UI.Menu {
+        id: terminalMenu
+        minimumWidth: 200
+    }
+    Connections {
+        target: root.tab
+        ignoreUnknownSignals: true
+        function onContextMenuRequested(x, y, canCopy) {
+            const tab = root.tab;
+            terminalMenu.entries = [
+                { text: qsTr("Copy"), icon: "menu-copy", shortcut: "Ctrl+Shift+C", enabled: canCopy, run: () => tab.copy() },
+                { text: qsTr("Paste"), icon: "menu-paste", shortcut: "Ctrl+V", run: () => tab.paste() },
+                { separator: true },
+                { text: qsTr("Clear"), icon: "delete", run: () => tab.clear() }
+            ];
+            terminalMenu.popup(root, root.area.x + x, root.area.y + y);
+        }
+    }
     UI.Menu {
         id: plusMenu
         minimumWidth: 230

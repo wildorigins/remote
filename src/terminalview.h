@@ -36,12 +36,17 @@ public:
     void run(const QString &command);
     void copy();
     void paste();
+    bool hasSelection() const { return !const_cast<TerminalView *>(this)->selectedText(true).isEmpty(); }
+    // Bigger or smaller text: +1, -1, or 0 for the size it opened at.
+    void zoom(int step);
     bool exited() const { return m_exited; }
 
 Q_SIGNALS:
     void suggestionsChanged();
     void focused();
     void exitedChanged();
+    // A right click, at this position in the widget.
+    void contextMenuWanted(const QPoint &position);
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
@@ -65,4 +70,5 @@ private:
     int m_selected = 0;
     bool m_hidden = false;
     bool m_exited = false;
+    int m_zoom = 0;
 };

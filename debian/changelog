@@ -1,3 +1,12 @@
+wildos-remote (0.1.8) trixie; urgency=medium
+
+  * The terminal copies text as soon as you select it, and right-click
+    opens Copy, Paste and Clear. Ctrl+V pastes, Ctrl+Shift+C copies,
+    Ctrl+= and Ctrl+- change the text size (Ctrl+0 resets it), and the
+    cursor blinks, as in Terminal. Ctrl+C still stops the running command.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 14 Nov 2026 20:30:00 +0000
+
 wildos-remote (0.1.7) trixie; urgency=medium
 
   * Connection details and public keys can be copied from a right-

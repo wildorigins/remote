@@ -147,6 +147,11 @@ TerminalView *SessionTab::makeView(bool first)
         m_current = view;
         Q_EMIT suggestionsChanged();
     });
+    connect(view, &TerminalView::contextMenuWanted, this, [this, view](const QPoint &position) {
+        m_current = view;
+        const QPoint p = view->mapTo(m_page, position);
+        Q_EMIT contextMenuRequested(p.x(), p.y(), view->hasSelection());
+    });
     connect(view, &TerminalView::exitedChanged, this, [this, view] {
         // A second pane that ends just goes; the tab ends with its last.
         if (m_views.size() > 1) {
@@ -266,6 +271,29 @@ void SessionTab::run(const QString &command)
 void SessionTab::focusTerminal()
 {
     if (TerminalView *v = current()) {
+        v->setFocus();
+    }
+}
+
+void SessionTab::copy()
+{
+    if (TerminalView *v = current()) {
+        v->copy();
+    }
+}
+
+void SessionTab::paste()
+{
+    if (TerminalView *v = current()) {
+        v->paste();
+        v->setFocus();
+    }
+}
+
+void SessionTab::clear()
+{
+    if (TerminalView *v = current()) {
+        v->clear();
         v->setFocus();
     }
 }

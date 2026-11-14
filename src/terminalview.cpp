@@ -2,8 +2,10 @@
 #include "snippets.h"
 
 #include <QApplication>
+#include <algorithm>
 #include <QClipboard>
 #include <QDesktopServices>
+#include <QMouseEvent>
 #include <QDir>
 #include <QFileInfo>
 #include <QFontDatabase>
@@ -66,6 +68,7 @@ TerminalView::TerminalView(const QString &program, const QStringList &args, cons
     setColorScheme(schemePath());
     setTerminalFont(terminalFont());
     setKeyboardCursorShape(KeyboardCursorShape::BlockCursor);
+    setBlinkingCursor(true);
     setHistorySize(10000);
     if (QScrollBar *bar = findChild<QScrollBar *>()) {
         bar->setAttribute(Qt::WA_TranslucentBackground);
@@ -87,6 +90,9 @@ TerminalView::TerminalView(const QString &program, const QStringList &args, cons
     connect(this, &QTermWidget::urlActivated, this, [](const QUrl &url, bool) {
         QDesktopServices::openUrl(url);
     });
+    // Right click opens Remote's menu (Copy, Paste, Clear), as in Terminal.
+    setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(this, &QWidget::customContextMenuRequested, this, &TerminalView::contextMenuWanted);
     startShellProgram();
 }
 
@@ -209,6 +215,14 @@ void TerminalView::copy()
     }
 }
 
+void TerminalView::zoom(int step)
+{
+    m_zoom = step == 0 ? 0 : std::clamp(m_zoom + step, -6, 30);
+    QFont font = terminalFont();
+    font.setPointSizeF(font.pointSizeF() + m_zoom);
+    setTerminalFont(font);
+}
+
 void TerminalView::paste()
 {
     QString text = QApplication::clipboard()->text();
@@ -233,6 +247,18 @@ bool TerminalView::eventFilter(QObject *watched, QEvent *event)
         if ((key->modifiers() & Qt::ControlModifier) && (key->modifiers() & Qt::ShiftModifier)) {
             event->ignore();
             return true;
+        }
+        return QTermWidget::eventFilter(watched, event);
+    }
+    if (event->type() == QEvent::MouseButtonRelease) {
+        // Selecting text copies it, as in PuTTY. The widget finishes the
+        // selection in its own release handler, which runs after this filter.
+        if (static_cast<QMouseEvent *>(event)->button() == Qt::LeftButton) {
+            QTimer::singleShot(0, this, [this] {
+                if (hasSelection()) {
+                    copy();
+                }
+            });
         }
         return QTermWidget::eventFilter(watched, event);
     }
@@ -261,6 +287,27 @@ bool TerminalView::eventFilter(QObject *watched, QEvent *event)
         }
     }
 
+    // Ctrl+V pastes. Ctrl+C always stops the running command: selecting
+    // already copied, and a selection left on screen must never turn the way
+    // to stop something into Copy. Ctrl+= and Ctrl+- zoom, Ctrl+0 resets.
+    if (mods == Qt::ControlModifier && !(key->modifiers() & Qt::ShiftModifier)) {
+        if (key->key() == Qt::Key_V) {
+            paste();
+            return true;
+        }
+        if (key->key() == Qt::Key_Equal || key->key() == Qt::Key_Plus) {
+            zoom(1);
+            return true;
+        }
+        if (key->key() == Qt::Key_Minus) {
+            zoom(-1);
+            return true;
+        }
+        if (key->key() == Qt::Key_0) {
+            zoom(0);
+            return true;
+        }
+    }
     if (mods == Qt::ControlModifier && key->modifiers() & Qt::ShiftModifier) {
         if (key->key() == Qt::Key_C) {
             copy();

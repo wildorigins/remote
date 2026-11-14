@@ -74,10 +74,16 @@ public:
     Q_INVOKABLE void dismiss();
     Q_INVOKABLE void run(const QString &command);
     Q_INVOKABLE void focusTerminal();
+    // The right-click menu's actions, on the pane it was opened on.
+    Q_INVOKABLE void copy();
+    Q_INVOKABLE void paste();
+    Q_INVOKABLE void clear();
 
 Q_SIGNALS:
     void changed();
     void suggestionsChanged();
+    // A right click in a terminal, in the page's coordinates (as cursor).
+    void contextMenuRequested(int x, int y, bool canCopy);
     void endedChanged();
 
 private:
