@@ -24,7 +24,7 @@ UI.AppWindow {
     title: qsTr("Remote")
 
     function addressOf(h) {
-        return h.user ? h.user + " on " + h.address : h.address;
+        return h.user ? qsTr("%1 on %2").arg(h.user).arg(h.address) : h.address;
     }
 
     // What happens once an SSH host checks out: a terminal tab, unless

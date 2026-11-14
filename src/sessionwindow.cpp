@@ -49,10 +49,10 @@ SessionTab::SessionTab(const QVariantMap &host, QObject *parent)
     layout->addWidget(m_splitter);
 
     if (m_local) {
-        m_title = QStringLiteral("Local");
+        m_title = tr("Local");
         m_colour = QStringLiteral("#8b93a8");
         m_userHost = qEnvironmentVariable("USER") + QLatin1Char('@') + QSysInfo::machineHostName();
-        m_auth = QStringLiteral("This PC");
+        m_auth = tr("This PC");
     } else {
         Hosts *hosts = Hosts::instance();
         m_title = host.value(QStringLiteral("name")).toString();
@@ -61,11 +61,11 @@ SessionTab::SessionTab(const QVariantMap &host, QObject *parent)
         const QString user = host.value(QStringLiteral("user")).toString();
         m_userHost = (user.isEmpty() ? QString() : user + QLatin1Char('@')) + hosts->hostName(host);
         const QString identity = ssh.value(QStringLiteral("identity")).toString();
-        m_auth = identity.isEmpty() ? QStringLiteral("SSH") : QStringLiteral("SSH, key “%1”").arg(Keychain::instance()->label(identity));
+        m_auth = identity.isEmpty() ? QStringLiteral("SSH") : tr("SSH, key “%1”").arg(Keychain::instance()->label(identity));
         for (const QVariant &v : ssh.value(QStringLiteral("forwards")).toList()) {
             const QVariantMap f = v.toMap();
             const QString target = f.value(QStringLiteral("remoteHost")).toString();
-            m_forwards.append(QStringLiteral("localhost:%1 to %2").arg(f.value(QStringLiteral("localPort")).toInt())
+            m_forwards.append(tr("localhost:%1 to %2").arg(f.value(QStringLiteral("localPort")).toInt())
                                   .arg(target.isEmpty() || target == QLatin1String("localhost") ? m_title : target));
         }
         m_passwordKey = hosts->passwordKey(host);
@@ -310,7 +310,7 @@ void SessionTab::measureLatency()
         clock->restart();
     });
     connect(socket, &QTcpSocket::connected, this, [this, socket, clock] {
-        m_latency = QStringLiteral("%1 ms").arg(std::max<qint64>(1, clock->elapsed()));
+        m_latency = tr("%1 ms").arg(std::max<qint64>(1, clock->elapsed()));
         delete clock;
         socket->abort();
         socket->deleteLater();
@@ -448,7 +448,7 @@ SessionWindow::SessionWindow()
     setAttribute(Qt::WA_TranslucentBackground);
     setAttribute(Qt::WA_DeleteOnClose);
     setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
-    setWindowTitle(QStringLiteral("Remote"));
+    setWindowTitle(tr("Remote"));
     setWindowIcon(QIcon::fromTheme(QStringLiteral("org.wildos.remote")));
     setMinimumSize(640, 360);
 
@@ -533,7 +533,7 @@ void SessionWindow::setCurrentIndex(int index)
     }
     m_current = index;
     m_stack->setCurrentWidget(m_tabs[index]->page());
-    setWindowTitle(m_tabs[index]->title() + QStringLiteral(", Remote"));
+    setWindowTitle(tr("%1, Remote").arg(m_tabs[index]->title()));
     Q_EMIT currentChanged();
     Q_EMIT layoutChanged();
     updateMask();
