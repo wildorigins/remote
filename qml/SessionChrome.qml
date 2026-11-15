@@ -586,6 +586,8 @@ Item {
             entries.push({ text: qsTr("Paste"), icon: "menu-paste", shortcut: "Ctrl+V", run: () => tab.paste() });
             entries.push({ separator: true });
             entries.push({ text: qsTr("Clear"), icon: "delete", run: () => tab.clear() });
+            entries.push({ separator: true });
+            entries.push({ text: qsTr("Settings"), icon: "cog", shortcut: "Ctrl+,", run: () => host.showSettings() });
             terminalMenu.entries = entries;
             terminalMenu.popup(root, root.area.x + x, root.area.y + y);
         }

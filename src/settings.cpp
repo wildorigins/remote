@@ -1,15 +1,29 @@
 #include "settings.h"
+#include "paths.h"
 
 #include <KConfigGroup>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QFontDatabase>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QProcess>
+#include <QSaveFile>
 #include <QSettings>
+#include <QStandardPaths>
 
 #include <algorithm>
 
 namespace
 {
+const QString terminalProgram = QStringLiteral("wildos-terminal");
+
+QString ownFile()
+{
+    return Paths::config() + QStringLiteral("/settings.json");
+}
+
 QString ownScheme()
 {
     const QString installed = QStringLiteral(WILDOS_REMOTE_DATADIR "/Remote.colorscheme");
@@ -67,11 +81,82 @@ RemoteSettings::RemoteSettings(QObject *parent)
     : QObject(parent)
     , m_terminal(KSharedConfig::openConfig(QStringLiteral("wildosterminalrc")))
 {
+    readOwn();
+    checkTerminal();
     readTerminal();
     // Terminal announces each change it saves, so open tabs here follow at
     // once, as Terminal's own do.
     m_watcher = KConfigWatcher::create(m_terminal);
     connect(m_watcher.data(), &KConfigWatcher::configChanged, this, &RemoteSettings::readTerminal);
+}
+
+void RemoteSettings::readOwn()
+{
+    QFile file(ownFile());
+    if (!file.open(QIODevice::ReadOnly)) {
+        return;
+    }
+    const QJsonObject saved = QJsonDocument::fromJson(file.readAll()).object();
+    const QString display = saved.value(QStringLiteral("desktopDisplay")).toString();
+    if (display == QLatin1String("window") || display == QLatin1String("full") || display == QLatin1String("all")) {
+        m_desktopDisplay = display;
+    }
+    m_desktopClipboard = saved.value(QStringLiteral("desktopClipboard")).toBool(true);
+    m_keepAlive = saved.value(QStringLiteral("keepAlive")).toBool(true);
+}
+
+void RemoteSettings::writeOwn()
+{
+    QDir().mkpath(Paths::config());
+    const QJsonObject saved{
+        {QStringLiteral("desktopDisplay"), m_desktopDisplay},
+        {QStringLiteral("desktopClipboard"), m_desktopClipboard},
+        {QStringLiteral("keepAlive"), m_keepAlive},
+    };
+    QSaveFile file(ownFile());
+    if (file.open(QIODevice::WriteOnly)) {
+        file.write(QJsonDocument(saved).toJson());
+        file.commit();
+    }
+    Q_EMIT changed();
+}
+
+void RemoteSettings::setDesktopDisplay(const QString &display)
+{
+    if (display != m_desktopDisplay && (display == QLatin1String("window") || display == QLatin1String("full") || display == QLatin1String("all"))) {
+        m_desktopDisplay = display;
+        writeOwn();
+    }
+}
+
+void RemoteSettings::setDesktopClipboard(bool on)
+{
+    if (on != m_desktopClipboard) {
+        m_desktopClipboard = on;
+        writeOwn();
+    }
+}
+
+void RemoteSettings::setKeepAlive(bool on)
+{
+    if (on != m_keepAlive) {
+        m_keepAlive = on;
+        writeOwn();
+    }
+}
+
+void RemoteSettings::checkTerminal()
+{
+    const bool installed = !QStandardPaths::findExecutable(terminalProgram).isEmpty();
+    if (installed != m_terminalInstalled) {
+        m_terminalInstalled = installed;
+        Q_EMIT terminalInstalledChanged();
+    }
+}
+
+void RemoteSettings::openTerminalSettings()
+{
+    QProcess::startDetached(terminalProgram, {QStringLiteral("--settings")});
 }
 
 void RemoteSettings::readTerminal()

@@ -95,9 +95,13 @@ QStringList SessionTab::sshArgs(bool withForwards) const
         // new before this ran, and a changed key is never taken.
         QStringLiteral("-o"), QStringLiteral("StrictHostKeyChecking=yes"),
         QStringLiteral("-o"), QStringLiteral("UpdateHostKeys=no"),
-        QStringLiteral("-o"), QStringLiteral("ServerAliveInterval=30"),
         QStringLiteral("-p"), QString::number(hosts->port(m_host)),
     };
+    // A quiet check every 30 seconds, so a router or firewall does not drop
+    // a tab left alone; it can be switched off in Remote's settings.
+    if (RemoteSettings::instance()->keepAlive()) {
+        args << QStringLiteral("-o") << QStringLiteral("ServerAliveInterval=30");
+    }
     const QString identity = ssh.value(QStringLiteral("identity")).toString();
     if (!identity.isEmpty()) {
         args << QStringLiteral("-i") << identity << QStringLiteral("-o") << QStringLiteral("IdentitiesOnly=yes");
@@ -520,6 +524,7 @@ SessionWindow::SessionWindow()
     };
     add(QStringLiteral("Ctrl+Shift+T"), [this] { openLocal(); });
     add(QStringLiteral("Ctrl+Shift+W"), [this] { closeTab(m_current); });
+    add(QStringLiteral("Ctrl+,"), [this] { showSettings(); });
     add(QStringLiteral("Ctrl+Tab"), [this] { setCurrentIndex((m_current + 1) % std::max<qsizetype>(1, m_tabs.size())); });
     add(QStringLiteral("Ctrl+Shift+Tab"), [this] { setCurrentIndex((m_current + m_tabs.size() - 1) % std::max<qsizetype>(1, m_tabs.size())); });
 
@@ -654,6 +659,11 @@ void SessionWindow::focusChrome()
 void SessionWindow::showHome()
 {
     Q_EMIT homeRequested(QString());
+}
+
+void SessionWindow::showSettings()
+{
+    Q_EMIT homeRequested(QStringLiteral("settings"));
 }
 
 void SessionWindow::editHost(const QString &hostId)

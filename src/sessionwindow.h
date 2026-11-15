@@ -179,6 +179,8 @@ public:
     Q_INVOKABLE void startResize(int edges);
     Q_INVOKABLE void closeWindow();
     Q_INVOKABLE void showHome();
+    // Remote's settings, which are a page of the home window.
+    Q_INVOKABLE void showSettings();
     Q_INVOKABLE void editHost(const QString &hostId);
     // Runs a snippet in every terminal tab.
     Q_INVOKABLE void runEverywhere(const QString &command);

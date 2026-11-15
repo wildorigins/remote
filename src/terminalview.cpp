@@ -273,8 +273,10 @@ bool TerminalView::eventFilter(QObject *watched, QEvent *event)
     }
     if (event->type() == QEvent::ShortcutOverride) {
         auto *key = static_cast<QKeyEvent *>(event);
-        // The window's own shortcuts (Ctrl+Shift+...) win over the emulator.
-        if ((key->modifiers() & Qt::ControlModifier) && (key->modifiers() & Qt::ShiftModifier)) {
+        // The window's own shortcuts (Ctrl+Shift+..., and Ctrl+, for
+        // settings) win over the emulator.
+        const bool settingsKey = key->modifiers() == Qt::ControlModifier && key->key() == Qt::Key_Comma;
+        if (settingsKey || ((key->modifiers() & Qt::ControlModifier) && (key->modifiers() & Qt::ShiftModifier))) {
             event->ignore();
             return true;
         }

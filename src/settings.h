@@ -8,7 +8,11 @@
 #include <QQmlEngine>
 #include <QString>
 
-// Remote's settings.
+// Remote's settings: its own few, kept in ~/.config/wildos-remote/
+// settings.json, and its terminal's.
+//
+// Its own are what a newly added desktop starts with (each host then keeps
+// its own choice) and whether ssh keeps an idle connection open.
 //
 // Its terminal has no settings of its own: it reads the ones Wild OS
 // Terminal saves (wildosterminalrc) and follows them as they change, so a
@@ -24,9 +28,29 @@ class RemoteSettings : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
+    // "window", "full" or "all", as a host's own display setting.
+    Q_PROPERTY(QString desktopDisplay READ desktopDisplay WRITE setDesktopDisplay NOTIFY changed)
+    Q_PROPERTY(bool desktopClipboard READ desktopClipboard WRITE setDesktopClipboard NOTIFY changed)
+    Q_PROPERTY(bool keepAlive READ keepAlive WRITE setKeepAlive NOTIFY changed)
+    // Remote does not need Terminal installed; without it there are no
+    // terminal settings to open.
+    Q_PROPERTY(bool terminalInstalled READ terminalInstalled NOTIFY terminalInstalledChanged)
+
 public:
     static RemoteSettings *instance();
     static RemoteSettings *create(QQmlEngine *, QJSEngine *);
+
+    QString desktopDisplay() const { return m_desktopDisplay; }
+    void setDesktopDisplay(const QString &display);
+    bool desktopClipboard() const { return m_desktopClipboard; }
+    void setDesktopClipboard(bool on);
+    bool keepAlive() const { return m_keepAlive; }
+    void setKeepAlive(bool on);
+    bool terminalInstalled() const { return m_terminalInstalled; }
+    // Looks again: Terminal can be installed or removed while Remote runs.
+    Q_INVOKABLE void checkTerminal();
+    // Terminal, with its settings in front.
+    Q_INVOKABLE void openTerminalSettings();
 
     QString schemePath() const { return m_schemePath; }
     QColor background() const { return m_background; }
@@ -45,11 +69,20 @@ public:
     bool warnMultilinePaste() const { return m_warnMultilinePaste; }
 
 Q_SIGNALS:
+    void changed();
     void terminalChanged();
+    void terminalInstalledChanged();
 
 private:
     explicit RemoteSettings(QObject *parent = nullptr);
+    void readOwn();
+    void writeOwn();
     void readTerminal();
+
+    QString m_desktopDisplay = QStringLiteral("full");
+    bool m_desktopClipboard = true;
+    bool m_keepAlive = true;
+    bool m_terminalInstalled = false;
 
     KSharedConfigPtr m_terminal;
     KConfigWatcher::Ptr m_watcher;
