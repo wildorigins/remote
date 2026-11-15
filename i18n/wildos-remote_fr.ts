@@ -1701,6 +1701,30 @@
             <source>Run in all</source>
             <translation>Exécuter partout</translation>
         </message>
+        <message>
+            <source>Open link</source>
+            <translation>Ouvrir le lien</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Copier le lien</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>Paramètres</translation>
+        </message>
+        <message>
+            <source>Paste %1 lines?</source>
+            <translation>Coller %1 lignes ?</translation>
+        </message>
+        <message>
+            <source>Each line may run as a command as soon as it is pasted. Check the text is what you meant to copy.</source>
+            <translation>Chaque ligne peut s'exécuter comme une commande dès qu'elle est collée. Vérifiez que le texte est bien celui que vous vouliez copier.</translation>
+        </message>
+        <message>
+            <source>Paste anyway</source>
+            <translation>Coller quand même</translation>
+        </message>
     </context>
     <context>
         <name>SessionTab</name>
@@ -1734,6 +1758,85 @@
         <message>
             <source>%1, Remote</source>
             <translation>%1, Accès à distance</translation>
+        </message>
+    </context>
+    <context>
+        <name>SettingsPage</name>
+        <message>
+            <source>Settings</source>
+            <translation>Paramètres</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Appearance, and copy and paste</source>
+            <translation>Apparence, copier et coller</translation>
+        </message>
+        <message>
+            <source>Remote's terminal uses the settings you change in Terminal: colours, font, cursor, history, and how copy and paste work. A change shows straight away, in open tabs too. A setting you haven't changed in Terminal stays as Remote has it.</source>
+            <translation>Le terminal d'Accès à distance utilise les paramètres que vous modifiez dans Terminal : couleurs, police, curseur, historique et fonctionnement du copier-coller. Une modification s'applique tout de suite, y compris dans les onglets ouverts. Un paramètre que vous n'avez pas modifié dans Terminal reste tel qu'Accès à distance le définit.</translation>
+        </message>
+        <message>
+            <source>Remote's terminal follows Terminal's settings, and Terminal isn't installed on this PC.</source>
+            <translation>Le terminal d'Accès à distance suit les paramètres de Terminal, et Terminal n'est pas installé sur ce PC.</translation>
+        </message>
+        <message>
+            <source>Open Terminal settings</source>
+            <translation>Ouvrir les paramètres de Terminal</translation>
+        </message>
+        <message>
+            <source>New desktops</source>
+            <translation>Nouveaux bureaux</translation>
+        </message>
+        <message>
+            <source>Open in</source>
+            <translation>Ouvrir en mode</translation>
+        </message>
+        <message>
+            <source>For desktops you add from now on. Each one can be changed in its own settings.</source>
+            <translation>Pour les bureaux que vous ajouterez désormais. Chacun peut être modifié dans ses propres paramètres.</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Fenêtre</translation>
+        </message>
+        <message>
+            <source>Full screen</source>
+            <translation>Plein écran</translation>
+        </message>
+        <message>
+            <source>All monitors</source>
+            <translation>Tous les écrans</translation>
+        </message>
+        <message>
+            <source>Share the clipboard</source>
+            <translation>Partager le Presse-papiers</translation>
+        </message>
+        <message>
+            <source>Copy and paste both ways. For desktops you add from now on.</source>
+            <translation>Copier et coller dans les deux sens. Pour les bureaux que vous ajouterez désormais.</translation>
+        </message>
+        <message>
+            <source>SSH</source>
+            <translation>SSH</translation>
+        </message>
+        <message>
+            <source>Keep idle connections open</source>
+            <translation>Garder ouvertes les connexions inactives</translation>
+        </message>
+        <message>
+            <source>Remote checks in with the server every 30 seconds, so a router or firewall doesn't drop a tab you've left alone. For tabs opened from now on.</source>
+            <translation>Accès à distance contacte le serveur toutes les 30 secondes, pour qu'un routeur ou un pare-feu ne coupe pas un onglet laissé de côté. Pour les onglets ouverts désormais.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Activé</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Désactivé</translation>
         </message>
     </context>
     <context>
@@ -1820,6 +1923,10 @@
         <message>
             <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
             <translation>Les hôtes et les clés restent sur ce PC. Les mots de passe vont dans votre trousseau de clés, et seulement si vous cochez la case.</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>Paramètres</translation>
         </message>
     </context>
     <context>
