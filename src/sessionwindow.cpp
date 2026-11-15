@@ -5,6 +5,7 @@
 #include "keychain.h"
 #include "paths.h"
 #include "secrets.h"
+#include "settings.h"
 #include "terminalview.h"
 #include "windowframe.h"
 
@@ -31,8 +32,6 @@ namespace
 {
 constexpr int inset = 6;
 constexpr int grip = 5;
-// Remote.colorscheme's background, so the frame and the terminal meet unseen.
-const QColor terminalBackground(18, 19, 23);
 }
 
 SessionTab::SessionTab(const QVariantMap &host, QObject *parent)
@@ -154,6 +153,14 @@ TerminalView *SessionTab::makeView(bool first)
         m_menuLink = view->linkAt(position);
         const QPoint p = view->mapTo(m_page, position);
         Q_EMIT contextMenuRequested(p.x(), p.y(), view->hasSelection(), m_menuLink.isValid());
+    });
+    connect(view, &TerminalView::pasteNeedsConfirming, this, [this, view](const QString &text) {
+        m_pasteView = view;
+        m_pasteText = text;
+        QString body = text.trimmed();
+        body.replace(QStringLiteral("\r\n"), QStringLiteral("\n"));
+        body.replace(QLatin1Char('\r'), QLatin1Char('\n'));
+        Q_EMIT pasteConfirmationNeeded(int(body.count(QLatin1Char('\n'))) + 1);
     });
     connect(view, &TerminalView::exitedChanged, this, [this, view] {
         // A second pane that ends just goes; the tab ends with its last.
@@ -289,8 +296,22 @@ void SessionTab::paste()
 {
     if (TerminalView *v = current()) {
         v->paste();
-        v->setFocus();
+        // A paste that is being checked first has the keyboard in its
+        // dialog; the terminal gets it back with the answer.
+        if (m_pasteText.isEmpty()) {
+            v->setFocus();
+        }
     }
+}
+
+void SessionTab::answerPaste(bool paste)
+{
+    if (paste && m_pasteView) {
+        m_pasteView->sendPaste(m_pasteText);
+    }
+    m_pasteText.clear();
+    m_pasteView = nullptr;
+    focusTerminal();
 }
 
 void SessionTab::clear()
@@ -489,6 +510,8 @@ SessionWindow::SessionWindow()
         }
     }
     m_chrome->raise();
+
+    connect(RemoteSettings::instance(), &RemoteSettings::terminalChanged, this, qOverload<>(&QWidget::update));
 
     auto add = [this](const QString &key, auto slot) {
         auto *s = new QShortcut(QKeySequence(key), this);
@@ -784,8 +807,8 @@ void SessionWindow::paintEvent(QPaintEvent *)
     QPainter p(this);
     p.setCompositionMode(QPainter::CompositionMode_Source);
     p.fillRect(rect(), Qt::transparent);
-    // The terminal's own colour under the gap around it, so the terminal
-    // and the window edge read as one surface.
+    // The terminal's own colour (its scheme's background) under the gap
+    // around it, so the terminal and the window edge read as one surface.
     p.setRenderHint(QPainter::Antialiasing);
     const qreal r = maximised() ? 0 : radius;
     QPainterPath path;
@@ -793,5 +816,5 @@ void SessionWindow::paintEvent(QPaintEvent *)
     QPainterPath area;
     const QRect t = terminalArea();
     area.addRect(QRectF(0, t.top(), t.right() + 1, t.height()));
-    p.fillPath(path.intersected(area), terminalBackground);
+    p.fillPath(path.intersected(area), RemoteSettings::instance()->background());
 }

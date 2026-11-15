@@ -10,6 +10,7 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets DBus Network Qml Quick
 # window, which Qt 6.8 offers no public way to reach.
 find_package(Qt6Keychain REQUIRED)
 find_package(qtermwidget6 REQUIRED)
+find_package(KF6Config REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 
 # The Remote Desktop engine Windows mode draws its apps with. The package
@@ -75,6 +76,7 @@ qt_add_qml_module(wildos-remote
         src/remotedesktop.cpp src/remotedesktop.h
         src/secrets.cpp src/secrets.h
         src/sessionwindow.cpp src/sessionwindow.h
+        src/settings.cpp src/settings.h
         src/sftp.cpp src/sftp.h
         src/shortcuts.cpp src/shortcuts.h
         src/snippets.cpp src/snippets.h
@@ -95,7 +97,7 @@ target_link_libraries(wildos-remote PRIVATE
     Qt6::Widgets Qt6::DBus Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickWidgets Qt6::QuickControls2
     qt6keychain
     qtermwidget6
-    KF6::WindowSystem
+    KF6::ConfigCore KF6::WindowSystem
 )
 
 install(TARGETS wildos-remote RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

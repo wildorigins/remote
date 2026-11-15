@@ -81,12 +81,16 @@ public:
     Q_INVOKABLE void clear();
     Q_INVOKABLE void openLink();
     Q_INVOKABLE void copyLink();
+    // The answer to pasteConfirmationNeeded.
+    Q_INVOKABLE void answerPaste(bool paste);
 
 Q_SIGNALS:
     void changed();
     void suggestionsChanged();
     // A right click in a terminal, in the page's coordinates (as cursor).
     void contextMenuRequested(int x, int y, bool canCopy, bool hasLink);
+    // A paste of this many lines waits for answerPaste.
+    void pasteConfirmationNeeded(int lines);
     void endedChanged();
 
 private:
@@ -114,6 +118,8 @@ private:
     QPointer<TerminalView> m_current;
     // The link the right-click menu was opened on.
     QUrl m_menuLink;
+    QPointer<TerminalView> m_pasteView;
+    QString m_pasteText;
     FileBrowser *m_files = nullptr;
 };
 
