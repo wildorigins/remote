@@ -1,3 +1,13 @@
+wildos-remote (0.1.10) trixie; urgency=medium
+
+  * The right-click menu in a session can be clicked and closes again; it
+    opened but ignored the mouse.
+  * Sessions use Terminal's settings and, for anything not changed there,
+    Terminal's own defaults: colours, font, cursor, Ctrl+C copying a
+    selection not yet copied, and the check before pasting several lines.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 10:00:00 +0000
+
 wildos-remote (0.1.9) trixie; urgency=medium
 
   * Translatable, and in French: the display language chosen in

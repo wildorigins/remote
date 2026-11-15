@@ -26,7 +26,7 @@ Item {
     Binding {
         target: host
         property: "chromeFull"
-        value: tabMenu.opened || plusMenu.opened || runAllDialog.opened || forwardMenu.opened || signInDialog.opened || questionDialog.opened || pasteDialog.opened
+        value: tabMenu.opened || terminalMenu.opened || plusMenu.opened || runAllDialog.opened || forwardMenu.opened || signInDialog.opened || questionDialog.opened || pasteDialog.opened
     }
 
     // The terminal's ssh asking for a password, a code or a passphrase:

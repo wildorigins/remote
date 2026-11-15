@@ -51,14 +51,19 @@ QColor schemeColour(const QString &path, const QString &group, const QColor &fal
     return QColor(parts[0].toInt(), parts[1].toInt(), parts[2].toInt());
 }
 
+// Terminal's own default font (wildos-terminal config.cpp defaultFont), so
+// Remote's terminal looks like Terminal until either is changed.
 QFont ownFont()
 {
-    // The boards' JetBrains Mono, at the size Remote has always opened with.
-    QFont font(QStringLiteral("JetBrains Mono"));
-    if (!QFontDatabase::families().contains(font.family())) {
-        font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+    const QStringList families = QFontDatabase::families();
+    QFont font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+    for (const QString &f : {QStringLiteral("Cascadia Mono"), QStringLiteral("JetBrains Mono"), QStringLiteral("DejaVu Sans Mono")}) {
+        if (families.contains(f)) {
+            font = QFont(f);
+            break;
+        }
     }
-    font.setPointSizeF(10.5);
+    font.setPointSize(11);
     font.setStyleHint(QFont::Monospace);
     return font;
 }
@@ -164,12 +169,11 @@ void RemoteSettings::readTerminal()
     m_terminal->reparseConfiguration();
     const KConfigGroup g(m_terminal, QStringLiteral("General"));
 
-    m_schemePath = ownScheme();
-    if (g.hasKey("ColourScheme")) {
-        const QString chosen = terminalScheme(g.readEntry("ColourScheme", QString()));
-        if (!chosen.isEmpty()) {
-            m_schemePath = chosen;
-        }
+    // Terminal's settings, with Terminal's defaults for anything not set
+    // there, so a session looks and behaves like Terminal.
+    m_schemePath = terminalScheme(g.readEntry("ColourScheme", QStringLiteral("Homebrew")));
+    if (m_schemePath.isEmpty()) {
+        m_schemePath = ownScheme();
     }
     m_background = schemeColour(m_schemePath, QStringLiteral("Background"), QColor(18, 19, 23));
     m_foreground = schemeColour(m_schemePath, QStringLiteral("Foreground"), QColor(215, 222, 239));
@@ -183,17 +187,17 @@ void RemoteSettings::readTerminal()
         m_font.setPointSize(std::clamp(g.readEntry("FontSize", 11), 6, 40));
     }
 
-    m_cursorShape = g.readEntry("CursorShape", QStringLiteral("block"));
+    m_cursorShape = g.readEntry("CursorShape", QStringLiteral("bar"));
     m_cursorBlink = g.readEntry("CursorBlink", true);
     m_boldBright = g.readEntry("BoldBright", true);
     m_scrollback = g.readEntry("Scrollback", 10000);
     m_copyOnSelect = g.readEntry("CopyOnSelect", true);
     m_pasteOnRightClick = g.readEntry("PasteOnRightClick", false);
-    // Left alone, Remote pastes with Ctrl+V and keeps Ctrl+C for stopping a
-    // command. Terminal's switch, once set either way, decides both.
+    // Terminal's "Ctrl+C copies and Ctrl+V pastes": Ctrl+C copies a
+    // selection not yet copied, otherwise it stops the running command.
     m_ctrlPastes = g.readEntry("CtrlCopyPaste", true);
-    m_ctrlCopies = g.readEntry("CtrlCopyPaste", false);
-    m_warnMultilinePaste = g.readEntry("WarnMultilinePaste", false);
+    m_ctrlCopies = m_ctrlPastes;
+    m_warnMultilinePaste = g.readEntry("WarnMultilinePaste", true);
 
     Q_EMIT terminalChanged();
 }
