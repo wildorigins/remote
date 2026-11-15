@@ -3,6 +3,7 @@
 #include <QList>
 #include <QPointer>
 #include <QQmlEngine>
+#include <QUrl>
 #include <QVariantList>
 #include <QVariantMap>
 #include <QWidget>
@@ -78,12 +79,14 @@ public:
     Q_INVOKABLE void copy();
     Q_INVOKABLE void paste();
     Q_INVOKABLE void clear();
+    Q_INVOKABLE void openLink();
+    Q_INVOKABLE void copyLink();
 
 Q_SIGNALS:
     void changed();
     void suggestionsChanged();
     // A right click in a terminal, in the page's coordinates (as cursor).
-    void contextMenuRequested(int x, int y, bool canCopy);
+    void contextMenuRequested(int x, int y, bool canCopy, bool hasLink);
     void endedChanged();
 
 private:
@@ -109,6 +112,8 @@ private:
     QSplitter *m_splitter = nullptr;
     QList<TerminalView *> m_views;
     QPointer<TerminalView> m_current;
+    // The link the right-click menu was opened on.
+    QUrl m_menuLink;
     FileBrowser *m_files = nullptr;
 };
 

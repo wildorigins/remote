@@ -79,6 +79,7 @@ qt_add_qml_module(wildos-remote
         src/shortcuts.cpp src/shortcuts.h
         src/snippets.cpp src/snippets.h
         src/terminalview.cpp src/terminalview.h
+        src/termlinks.cpp src/termlinks.h
         src/windowframe.cpp src/windowframe.h
         ${CMAKE_CURRENT_BINARY_DIR}/keyboard-shortcuts-inhibit-unstable-v1-client-protocol.h
         ${CMAKE_CURRENT_BINARY_DIR}/keyboard-shortcuts-inhibit-unstable-v1-protocol.c

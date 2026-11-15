@@ -1,5 +1,6 @@
 #include "terminalview.h"
 #include "snippets.h"
+#include "termlinks.h"
 
 #include <QApplication>
 #include <algorithm>
@@ -79,6 +80,12 @@ TerminalView::TerminalView(const QString &program, const QStringList &args, cons
     m_display = display();
     if (m_display) {
         m_display->installEventFilter(this);
+        m_links = new TermLinks(this, m_display);
+        // Remote.colorscheme's text colour.
+        m_links->setColour(QColor(215, 222, 239));
+        connect(m_links, &TermLinks::activated, this, [](const QUrl &url) {
+            QDesktopServices::openUrl(url);
+        });
     }
     connect(this, &QTermWidget::termGetFocus, this, &TerminalView::focused);
     connect(this, &QTermWidget::receivedData, this, &TerminalView::received);
@@ -87,10 +94,8 @@ TerminalView::TerminalView(const QString &program, const QStringList &args, cons
         dismiss();
         Q_EMIT exitedChanged();
     });
-    connect(this, &QTermWidget::urlActivated, this, [](const QUrl &url, bool) {
-        QDesktopServices::openUrl(url);
-    });
-    // Right click opens Remote's menu (Copy, Paste, Clear), as in Terminal.
+    // Right click opens Remote's menu (links, Copy, Paste, Clear), as in
+    // Terminal.
     setContextMenuPolicy(Qt::CustomContextMenu);
     connect(this, &QWidget::customContextMenuRequested, this, &TerminalView::contextMenuWanted);
     startShellProgram();
@@ -104,6 +109,11 @@ QWidget *TerminalView::display() const
         }
     }
     return nullptr;
+}
+
+QUrl TerminalView::linkAt(const QPoint &position) const
+{
+    return m_links ? m_links->linkAt(position) : QUrl();
 }
 
 QRect TerminalView::cursorRect() const

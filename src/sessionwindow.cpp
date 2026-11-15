@@ -8,6 +8,8 @@
 #include "terminalview.h"
 #include "windowframe.h"
 
+#include <QClipboard>
+#include <QDesktopServices>
 #include <QElapsedTimer>
 #include <QGuiApplication>
 #include <QPainter>
@@ -149,8 +151,9 @@ TerminalView *SessionTab::makeView(bool first)
     });
     connect(view, &TerminalView::contextMenuWanted, this, [this, view](const QPoint &position) {
         m_current = view;
+        m_menuLink = view->linkAt(position);
         const QPoint p = view->mapTo(m_page, position);
-        Q_EMIT contextMenuRequested(p.x(), p.y(), view->hasSelection());
+        Q_EMIT contextMenuRequested(p.x(), p.y(), view->hasSelection(), m_menuLink.isValid());
     });
     connect(view, &TerminalView::exitedChanged, this, [this, view] {
         // A second pane that ends just goes; the tab ends with its last.
@@ -295,6 +298,22 @@ void SessionTab::clear()
     if (TerminalView *v = current()) {
         v->clear();
         v->setFocus();
+    }
+}
+
+void SessionTab::openLink()
+{
+    if (m_menuLink.isValid()) {
+        QDesktopServices::openUrl(m_menuLink);
+    }
+}
+
+void SessionTab::copyLink()
+{
+    if (m_menuLink.isValid()) {
+        // As written in the terminal: the default form decodes parts of an
+        // address, and a sign-in link has to arrive as it was sent.
+        QGuiApplication::clipboard()->setText(m_menuLink.toString(QUrl::FullyEncoded));
     }
 }
 

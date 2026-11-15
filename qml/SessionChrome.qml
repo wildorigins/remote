@@ -565,7 +565,8 @@ Item {
     UI.Menu {
         id: tabMenu
     }
-    // Right click in the terminal: Copy, Paste and Clear, as in Terminal.
+    // Right click in the terminal: a link's Open and Copy, then Copy, Paste
+    // and Clear, as in Terminal.
     UI.Menu {
         id: terminalMenu
         minimumWidth: 200
@@ -573,14 +574,19 @@ Item {
     Connections {
         target: root.tab
         ignoreUnknownSignals: true
-        function onContextMenuRequested(x, y, canCopy) {
+        function onContextMenuRequested(x, y, canCopy, hasLink) {
             const tab = root.tab;
-            terminalMenu.entries = [
-                { text: qsTr("Copy"), icon: "menu-copy", shortcut: "Ctrl+Shift+C", enabled: canCopy, run: () => tab.copy() },
-                { text: qsTr("Paste"), icon: "menu-paste", shortcut: "Ctrl+V", run: () => tab.paste() },
-                { separator: true },
-                { text: qsTr("Clear"), icon: "delete", run: () => tab.clear() }
-            ];
+            const entries = [];
+            if (hasLink) {
+                entries.push({ text: qsTr("Open link"), icon: "external", run: () => tab.openLink() });
+                entries.push({ text: qsTr("Copy link"), icon: "link", run: () => tab.copyLink() });
+                entries.push({ separator: true });
+            }
+            entries.push({ text: qsTr("Copy"), icon: "menu-copy", shortcut: "Ctrl+Shift+C", enabled: canCopy, run: () => tab.copy() });
+            entries.push({ text: qsTr("Paste"), icon: "menu-paste", shortcut: "Ctrl+V", run: () => tab.paste() });
+            entries.push({ separator: true });
+            entries.push({ text: qsTr("Clear"), icon: "delete", run: () => tab.clear() });
+            terminalMenu.entries = entries;
             terminalMenu.popup(root, root.area.x + x, root.area.y + y);
         }
     }

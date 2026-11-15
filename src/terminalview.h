@@ -2,8 +2,11 @@
 
 #include <QPointer>
 #include <QProcessEnvironment>
+#include <QUrl>
 #include <QVariantList>
 #include <qtermwidget.h>
+
+class TermLinks;
 
 // One terminal: QTermWidget, the emulator Wild OS Terminal is built on,
 // running ssh (or the person's shell for a local tab), with suggestions
@@ -40,6 +43,8 @@ public:
     // Bigger or smaller text: +1, -1, or 0 for the size it opened at.
     void zoom(int step);
     bool exited() const { return m_exited; }
+    // The link under a point of the widget, if any.
+    QUrl linkAt(const QPoint &position) const;
 
 Q_SIGNALS:
     void suggestionsChanged();
@@ -59,6 +64,7 @@ private:
 
     QString m_historyKey;
     QPointer<QWidget> m_display;
+    TermLinks *m_links = nullptr;
     QString m_line;
     bool m_lineValid = true;
     // What the terminal has shown, escapes removed, the oldest dropped as it
