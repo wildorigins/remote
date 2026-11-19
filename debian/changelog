@@ -1,3 +1,12 @@
+wildos-remote (0.1.11) trixie; urgency=medium
+
+  * Now also in Dutch, German, Spanish, Italian, Portuguese and Polish:
+    the display language chosen in Settings > Time and language applies
+    to this app.
+  * The user name hint in the sign-in window now translates.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 14:00:00 +0000
+
 wildos-remote (0.1.10) trixie; urgency=medium
 
   * The right-click menu in a session can be clicked and closes again; it
