@@ -715,7 +715,7 @@
         </message>
         <message>
             <source>None</source>
-            <translation>Ninguno</translation>
+            <translation>Ninguna</translation>
         </message>
         <message>
             <source>localhost:%1 to %2:%3</source>
@@ -864,11 +864,11 @@
         </message>
         <message>
             <source>Other</source>
-            <translation>Otro</translation>
+            <translation>Otros</translation>
         </message>
         <message>
             <source>Not used yet</source>
-            <translation>Aún sin usar</translation>
+            <translation>Nunca usado</translation>
         </message>
         <message>
             <source>Last used Today, %1</source>
@@ -896,7 +896,7 @@
         </message>
         <message>
             <source>All</source>
-            <translation>Todo</translation>
+            <translation>Todos</translation>
         </message>
         <message>
             <source>Terminal</source>

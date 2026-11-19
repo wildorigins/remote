@@ -770,7 +770,7 @@
         </message>
         <message>
             <source>Fingerprint</source>
-            <translation>Odcisk palca</translation>
+            <translation>Odcisk cyfrowy</translation>
         </message>
         <message>
             <source>Computer</source>
@@ -896,7 +896,7 @@
         </message>
         <message>
             <source>All</source>
-            <translation>Wszystko</translation>
+            <translation>Wszystkie</translation>
         </message>
         <message>
             <source>Terminal</source>

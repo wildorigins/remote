@@ -731,7 +731,7 @@
         </message>
         <message>
             <source>to</source>
-            <translation>tot</translation>
+            <translation>naar</translation>
         </message>
         <message>
             <source>Add</source>

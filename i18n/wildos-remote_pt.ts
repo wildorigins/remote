@@ -350,7 +350,7 @@
         </message>
         <message>
             <source>Back</source>
-            <translation>Anterior</translation>
+            <translation>Voltar</translation>
         </message>
         <message>
             <source>Refresh</source>
@@ -731,7 +731,7 @@
         </message>
         <message>
             <source>to</source>
-            <translation>a</translation>
+            <translation>para</translation>
         </message>
         <message>
             <source>Add</source>
@@ -864,7 +864,7 @@
         </message>
         <message>
             <source>Other</source>
-            <translation>Outro</translation>
+            <translation>Outros</translation>
         </message>
         <message>
             <source>Not used yet</source>
@@ -896,7 +896,7 @@
         </message>
         <message>
             <source>All</source>
-            <translation>Tudo</translation>
+            <translation>Todos</translation>
         </message>
         <message>
             <source>Terminal</source>

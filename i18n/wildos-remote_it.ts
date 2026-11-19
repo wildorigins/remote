@@ -555,7 +555,7 @@
         </message>
         <message>
             <source>Signing in</source>
-            <translation>Accesso in corso</translation>
+            <translation>Accesso</translation>
         </message>
         <message>
             <source>Username</source>
@@ -864,11 +864,11 @@
         </message>
         <message>
             <source>Other</source>
-            <translation>Altro</translation>
+            <translation>Altri</translation>
         </message>
         <message>
             <source>Not used yet</source>
-            <translation>Non ancora usato</translation>
+            <translation>Mai usato</translation>
         </message>
         <message>
             <source>Last used Today, %1</source>
@@ -896,7 +896,7 @@
         </message>
         <message>
             <source>All</source>
-            <translation>Tutto</translation>
+            <translation>Tutti</translation>
         </message>
         <message>
             <source>Terminal</source>
